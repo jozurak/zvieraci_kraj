@@ -135,7 +135,9 @@ function submitPoints(teamId, inputEl) {
     const newScore = currentScore + val;
     
     // Save to firebase
-    window.db.ref(`state/teams/${teamId}/score`).set(newScore).then(() => {
+    window.db.ref(`state/teams/${teamId}/score`).transaction((currentScore) => {
+        return (currentScore || 0) + val;
+    }).then(() => {
         // Add to undo stack
         undoStack.push({
             teamId: teamId,
@@ -179,10 +181,9 @@ function undoLastAction() {
     const amount = lastAction.amount;
     
     if (currentState && currentState.teams[teamId]) {
-        const currentScore = currentState.teams[teamId].score || 0;
-        const newScore = currentScore - amount;
-        
-        window.db.ref(`state/teams/${teamId}/score`).set(newScore).then(() => {
+        window.db.ref(`state/teams/${teamId}/score`).transaction((currentScore) => {
+            return (currentScore || 0) - amount;
+        }).then(() => {
             updateUndoStatus();
         });
     }

@@ -42,7 +42,9 @@ stateRef.on('value', (snapshot) => {
             `;
             
             teamBox.addEventListener('click', () => {
-                moveTeamMember(teamId, state);
+                teamBox.style.pointerEvents = 'none';
+                teamBox.style.opacity = '0.5';
+                moveTeamMember(teamId);
             });
             
             teamsListEl.appendChild(teamBox);
@@ -54,15 +56,14 @@ stateRef.on('value', (snapshot) => {
     }
 });
 
-function moveTeamMember(teamId, currentState) {
-    const teamPositions = currentState.teams[teamId].positions;
-    // Find the first occurrence of the current station in the array
-    const indexToUpdate = teamPositions.indexOf(stationId);
-    
-    if (indexToUpdate !== -1) {
-        teamPositions[indexToUpdate] = nextStationId;
-        
-        // Save to Firebase
-        window.db.ref(`state/teams/${teamId}/positions`).set(teamPositions);
-    }
+function moveTeamMember(teamId) {
+    window.db.ref(`state/teams/${teamId}/positions`).transaction((positions) => {
+        if (positions) {
+            const indexToUpdate = positions.indexOf(stationId);
+            if (indexToUpdate !== -1) {
+                positions[indexToUpdate] = nextStationId;
+            }
+        }
+        return positions;
+    });
 }

@@ -113,26 +113,25 @@ function renderSidebar() {
 }
 
 function moveTeam(index, direction) {
-    const newIndex = index + direction;
-    const order = [...currentState.turnOrder];
-    
-    if (newIndex >= 0 && newIndex < order.length) {
-        // Swap
-        [order[index], order[newIndex]] = [order[newIndex], order[index]];
-        
-        // If we moved the current turn team, keep the focus on them
-        let newCurrentIndex = currentState.currentTurnIndex;
-        if (currentState.currentTurnIndex === index) {
-            newCurrentIndex = newIndex;
-        } else if (currentState.currentTurnIndex === newIndex) {
-            newCurrentIndex = index;
+    window.db.ref('state').transaction((state) => {
+        if (state && state.turnOrder) {
+            const order = state.turnOrder;
+            const newIndex = index + direction;
+            
+            if (newIndex >= 0 && newIndex < order.length) {
+                // Swap
+                [order[index], order[newIndex]] = [order[newIndex], order[index]];
+                
+                // If we moved the current turn team, keep the focus on them
+                if (state.currentTurnIndex === index) {
+                    state.currentTurnIndex = newIndex;
+                } else if (state.currentTurnIndex === newIndex) {
+                    state.currentTurnIndex = index;
+                }
+            }
         }
-        
-        window.db.ref('state').update({
-            'turnOrder': order,
-            'currentTurnIndex': newCurrentIndex
-        });
-    }
+        return state;
+    });
 }
 
 function getTokensForPositions(positions) {
@@ -266,17 +265,21 @@ function renderOverallView() {
 
 // Turn controls
 function nextTurn() {
-    if (!currentState) return;
-    const newIndex = (currentState.currentTurnIndex + 1) % currentState.turnOrder.length;
-    window.db.ref('state/currentTurnIndex').set(newIndex);
-    resetTimer();
+    window.db.ref('state').transaction((state) => {
+        if (state && state.turnOrder) {
+            state.currentTurnIndex = (state.currentTurnIndex + 1) % state.turnOrder.length;
+        }
+        return state;
+    }).then(() => resetTimer());
 }
 
 function prevTurn() {
-    if (!currentState) return;
-    const newIndex = (currentState.currentTurnIndex - 1 + currentState.turnOrder.length) % currentState.turnOrder.length;
-    window.db.ref('state/currentTurnIndex').set(newIndex);
-    resetTimer();
+    window.db.ref('state').transaction((state) => {
+        if (state && state.turnOrder) {
+            state.currentTurnIndex = (state.currentTurnIndex - 1 + state.turnOrder.length) % state.turnOrder.length;
+        }
+        return state;
+    }).then(() => resetTimer());
 }
 
 // Hotkeys
