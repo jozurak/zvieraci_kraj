@@ -24,10 +24,23 @@ stateRef.on('value', (snapshot) => {
         }
     });
 
+    // Zachovať focus ak sa práve píše
+    let focusedTeamId = null;
+    if (document.activeElement && document.activeElement.classList.contains('counter-input')) {
+        focusedTeamId = document.activeElement.dataset.teamId;
+    }
+
     if (needsUpdate) {
         window.db.ref().update(updates);
     } else {
         render();
+        
+        if (focusedTeamId) {
+            const inputToFocus = document.querySelector(`.counter-input[data-team-id="${focusedTeamId}"]`);
+            if (inputToFocus) {
+                inputToFocus.focus();
+            }
+        }
     }
 });
 

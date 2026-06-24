@@ -466,6 +466,16 @@ h1 {
   background: rgba(255, 255, 255, 0.15);
 }
 
+/* Odstránenie šípok (spinners) pre number input */
+.counter-input::-webkit-outer-spin-button,
+.counter-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.counter-input[type=number] {
+  -moz-appearance: textfield;
+}
+
 .score-overview-container {
   padding: 1.5rem 2rem;
   margin-bottom: 1rem;
