@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centrála</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <div class="central-layout">
+        <aside class="sidebar">
+            <a href="index.html" style="color: white; text-decoration: none; margin-bottom: 1rem; display: inline-block;">&#8592; Menu</a>
+            <h3>Poradie ťahov</h3>
+            <ul class="turn-list" id="turn-list">
+                <!-- Turn order injected here -->
+            </ul>
+        </aside>
+
+        <main class="main-screen">
+            <div class="current-turn-display" id="current-display">
+                <div class="current-team-name" id="current-team-name">Načítavam...</div>
+                <div class="tokens-container" id="current-tokens"></div>
+                <div class="stations-text" id="current-stations-text"></div>
+            </div>
+
+            <div class="next-turn-display" id="next-display">
+                <h4>Nasleduje</h4>
+                <div class="current-team-name" id="next-team-name" style="font-size: 2rem; margin-bottom: 1rem;"></div>
+                <div class="tokens-container" id="next-tokens"></div>
+            </div>
+
+            <div class="central-controls">
+                <div class="autoscroll-toggle">
+                    <input type="checkbox" id="autoscroll-checkbox">
+                    <label for="autoscroll-checkbox">Autoscroll</label>
+                    <input type="number" id="autoscroll-time" value="30" min="5" max="300"> s
+                    <span id="timer-display" style="margin-left: 0.5rem; font-family: monospace; font-size: 1.2rem;"></span>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-left: 1rem;">
+                    (Enter: ďalší, Shift+Enter: predošlý)
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="central.js"></script>
+</body>
+</html>

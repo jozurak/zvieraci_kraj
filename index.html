@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zvierací Kraj - Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Zvierací Kraj</h1>
+    </header>
+    
+    <main class="menu-grid">
+        <a href="central.html" class="btn central">Centrála</a>
+        <a href="station.html?id=0" class="btn" style="border-left: 8px solid #1e90ff;">Rieka</a>
+        <a href="station.html?id=1" class="btn" style="border-left: 8px solid #ffd700;">Lúka</a>
+        <a href="station.html?id=2" class="btn" style="border-left: 8px solid #228b22;">Strom</a>
+        <a href="station.html?id=3" class="btn" style="border-left: 8px solid #8b4513;">Peň</a>
+        <a href="station.html?id=4" class="btn" style="border-left: 8px solid #a9a9a9;">Skala</a>
+        <a href="station.html?id=5" class="btn" style="border-left: 8px solid #dc143c;">Mesto</a>
+    </main>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <button id="reset-btn" class="btn" style="background: rgba(220, 20, 60, 0.2); border-color: rgba(220, 20, 60, 0.5); font-size: 1rem; padding: 0.5rem 1rem;">Resetovať Hru (Začať odznova)</button>
+    </div>
+    
+    <script>
+        initDB(); // Skúsi inicializovať ak ešte nie je
+        
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            if (confirm("Naozaj chceš zresetovať hru? Všetky dáta sa vymažú a družinky sa nastavia na 1x Rieka, 1x Strom, 1x Skala.")) {
+                initDB(true).then(() => {
+                    alert("Hra bola úspešne zresetovaná!");
+                });
+            }
+        });
+    </script>
+</body>
+</html>

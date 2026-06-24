@@ -1,0 +1,311 @@
+:root {
+  --bg-dark: #121212;
+  --bg-panel: #1e1e1e;
+  --text-main: #f5f5f5;
+  --text-muted: #a0a0a0;
+  --accent: #bb86fc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  background: rgba(30, 30, 30, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Buttons */
+.btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+.btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Index Menu */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  max-width: 800px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+.menu-grid .btn.central {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  border: none;
+  font-size: 1.5rem;
+  padding: 1.5rem;
+}
+
+/* Station View */
+.station-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  flex: 1;
+}
+.station-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.station-header h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.team-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 8px solid transparent;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.team-box:hover {
+  transform: scale(1.02);
+  background: rgba(255, 255, 255, 0.1);
+}
+.team-box:active {
+  transform: scale(0.98);
+}
+.team-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.team-action {
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* Central View */
+.central-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 300px;
+  background: rgba(0,0,0,0.2);
+  border-right: 1px solid rgba(255,255,255,0.1);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h3 {
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.turn-list {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.turn-item {
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 5px solid transparent;
+}
+.turn-item.active {
+  background: rgba(255,255,255,0.15);
+  font-weight: bold;
+  transform: scale(1.05);
+}
+
+.turn-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.turn-controls button {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+.turn-controls button:hover {
+  color: var(--text-main);
+}
+
+.main-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.current-turn-display {
+  text-align: center;
+  margin-bottom: 4rem;
+  animation: fadeIn 0.5s ease;
+}
+
+.current-team-name {
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.tokens-container {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.token {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4), inset 0 2px 5px rgba(255,255,255,0.3);
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.token:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.stations-text {
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+.next-turn-display {
+  text-align: center;
+  opacity: 0.6;
+  transform: scale(0.8);
+}
+.next-turn-display h4 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.next-turn-display .token {
+  width: 40px;
+  height: 40px;
+}
+
+/* Controls fixed at bottom */
+.central-controls {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(0,0,0,0.5);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.autoscroll-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.autoscroll-toggle input[type="number"] {
+  width: 60px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 0.3rem;
+  border-radius: 4px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .central-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: 200px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .current-team-name {
+    font-size: 2.5rem;
+  }
+  .token {
+    width: 60px;
+    height: 60px;
+  }
+}
