@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zvierací Kraj - Počítač bodov</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body class="body-counter-page">
+    <header>
+        <a href="index.html" class="btn" style="position: absolute; left: 2rem; top: 1rem; padding: 0.5rem 1rem;">Späť do Menu</a>
+        <h1>Počítač bodov</h1>
+        <div id="undo-status" style="position: absolute; right: 2rem; top: 1rem; opacity: 0.7; font-size: 0.9rem;">
+            História: 0/5 akcií (Ctrl+Z pre krok späť)
+        </div>
+    </header>
+    
+    <main class="counter-container">
+        <!-- Zoznam tímov pre input bodov -->
+        <div class="counter-grid" id="counter-grid">
+            <!-- Vygenerované v body_counter.js -->
+        </div>
+
+        <!-- Prehľad bodov naspodku -->
+        <div class="score-overview-container glass-panel">
+            <h2>Prehľad bodov</h2>
+            <div class="score-overview" id="score-overview">
+                <!-- Vygenerované v body_counter.js -->
+            </div>
+        </div>
+    </main>
+
+    <script src="body_counter.js"></script>
+</body>
+</html>

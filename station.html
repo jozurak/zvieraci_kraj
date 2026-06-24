@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stanovisko</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <header style="position: relative;">
+        <a href="index.html" style="color: white; text-decoration: none; position: absolute; left: 1rem; top: 1.5rem; font-weight: bold;">&#8592; Menu</a>
+        <h1 id="station-title">Stanovisko</h1>
+    </header>
+    
+    <main class="station-container">
+        <div class="glass-panel">
+            <h3 style="margin-bottom: 1.5rem; text-align: center; color: var(--text-muted);">Prítomné družinky (klikni pre posun na ďalšie)</h3>
+            <div id="teams-list">
+                <!-- Teams will be injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="station.js"></script>
+</body>
+</html>
